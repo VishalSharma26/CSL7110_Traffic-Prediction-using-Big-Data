@@ -18,11 +18,14 @@ spark = SparkSession.builder \
 
 spark.sparkContext.setLogLevel("WARN")
 
-# Read each file separately and cast to a uniform schema before union
-# (files from different months can have BIGINT vs INT mismatches)
-KEEP_COLS = ["tpep_pickup_datetime", "tpep_dropoff_datetime",
-             "trip_distance", "PULocationID", "DOLocationID",
-             "passenger_count", "fare_amount"]
+# Read each file separately
+KEEP_COLS = ["tpep_pickup_datetime",
+             "tpep_dropoff_datetime",
+             "trip_distance",
+             "PULocationID",
+             "DOLocationID",
+             "passenger_count",
+             "fare_amount"]
 
 files = glob.glob(f"{DATA_DIR}/yellow_tripdata_*.parquet")
 print(f"Found {len(files)} parquet file(s): {[f.split('/')[-1] for f in files]}")

@@ -1,7 +1,7 @@
 """
 Step 3: Generate charts from results.
 Input:  results/metrics.csv
-Output: results/comparison_chart.png, results/feature_importance.png
+Output: results/comparison_chart.png
 """
 
 import pandas as pd
